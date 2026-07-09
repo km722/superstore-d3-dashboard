@@ -1,0 +1,25 @@
+.gauge-card {
+    padding-bottom: 40px;
+    overflow: visible; 
+  }
+  
+  svg.gaugechart {
+    overflow: visible; 
+    margin-bottom: 10px;
+  }
+  
+  svg.gaugechart text.gauge-tick-label {
+    font-size: 10px;
+    fill: #333;
+    font-weight: 600; 
+    text-shadow: 0 0 2px white;
+  }
+  
+  .gauge-card .visualization {
+    padding-top: 10px; 
+    min-height: 240px; 
+  }
+
+  svg.viz.gaugechart {
+    border: none; 
+}

@@ -1,0 +1,22 @@
+.bar {
+    stroke: none;
+  }
+  
+  .x-axis path,
+  .x-axis line,
+  .y-axis path,
+  .y-axis line {
+    stroke: #000;
+  }
+  
+  .x-axis text,
+  .y-axis text,
+  .title,
+  .legend text {
+    font-size: 12px;
+    fill: #000;
+  }
+  
+  svg.barchart rect.bar.highlighted {
+    fill: #F09930;
+  }

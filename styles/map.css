@@ -1,0 +1,121 @@
+
+/* Map sizing adjustments */
+#map1 {
+    width: 100%;
+    height: 800px; /* Increased height */
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.map-container {
+    max-width: 1400px; /* Increased width from 1200px */
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 850px; /* Ensure enough vertical space */
+}
+
+/* Button container for View Global button */
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+#view-global {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+#view-global:hover {
+    background-color: #e67e22;
+    transform: translateY(-2px);
+}
+
+/* Donut chart container next to map */
+#donut1 {
+    width: 100%;
+    min-height: 500px;
+}
+
+/* Line chart specific sizing */
+#line-chart {
+    width: 100%;
+    min-height: 700px;
+    overflow: visible;
+}
+
+#line-chart svg.viz.linechart {
+    width: 100% !important;
+    height: 600px !important;
+}
+
+/* General visualization container adjustments */
+.visualization {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    padding: 2rem;
+    min-height: 600px; /* Increased from 400px */
+    margin: 1rem 0;
+    transition: all var(--transition-speed) ease;
+    overflow: visible;
+}
+
+.large-chart .visualization {
+    height: 700px !important; /* Increased from 550px */
+    overflow: visible;
+}
+
+/* Ensure tooltip visibility */
+.tooltip {
+    z-index: 1000;
+}
+
+/* Chart containers - general sizing improvements */
+.chart-placeholder {
+    min-height: 700px;
+}
+
+#butterfly {
+    min-height: 650px;
+}
+
+#chart, #scatter-plot {
+    min-height: 600px;
+    width: 100%;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1200px) {
+    #map1, .map-container {
+        height: 700px;
+    }
+    
+    #line-chart, #line-chart svg.viz.linechart {
+        height: 550px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #map1, .map-container {
+        height: 600px;
+    }
+    
+    #line-chart, #line-chart svg.viz.linechart {
+        height: 500px !important;
+    }
+    
+    .visualization {
+        min-height: 500px;
+    }
+}

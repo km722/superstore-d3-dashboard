@@ -1,0 +1,70 @@
+/* to style for the lines in the chart*/
+.line {
+  fill: none;
+  stroke: steelblue;
+  stroke-width: 2px;
+}
+
+
+.data-point {
+  fill: steelblue;
+  stroke: white;
+  stroke-width: 1.5px;
+  r: 6px;
+}
+
+
+.data-point.active,
+.data-point.highlighted {
+  fill: #F09930;
+  r: 8px;
+}
+
+
+.sales-line {
+  fill: none;
+  stroke: steelblue;
+  stroke-width: 2;
+}
+
+.regression-line {
+  fill: none;
+  stroke: #FF4136;
+  stroke-width: 2;
+}
+
+
+.grid-line {
+  stroke: #ccc;
+  stroke-width: 0.5;
+  opacity: 0.3;
+}
+
+
+.x-axis path,
+.x-axis line,
+.y-axis path,
+.y-axis line {
+  stroke: #000;
+}
+
+.x-axis text,
+.y-axis text,
+.title,
+.legend text {
+  font-size: 12px;
+ 
+  fill: #000;
+}
+
+/*style for the tooltip that appears when hovering over data points */
+.tooltip-date {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+svg.viz.linechart .regression-line {
+  fill: none;
+  stroke: #FF4136 !important;
+  stroke-width: 2 !important;
+}

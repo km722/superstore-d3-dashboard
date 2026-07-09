@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Superstore Analysis</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- D3 and related libraries -->
+    <script src="libs/d3/d3.v7.min.js"></script>
+    <script src="libs/d3/d3-geo-projection.v4.min.js"></script>
+    <script src="libs/d3/topojson-client.v3.min.js"></script>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/barChart.css">
+    <link rel="stylesheet" href="styles/donutChart.css">
+    <link rel="stylesheet" href="styles/gaugeChart.css">
+    <link rel="stylesheet" href="styles/line_chart.css" />
+    <link rel="stylesheet" href="styles/mainmap.css">
+    <link rel="stylesheet" href="styles/map.css">
+    <!-- Add the new size-fixes.css file -->
+    <link rel="stylesheet" href="styles/size-fixes.css">
+
+    <!-- Deferred scripts for non-critical visualizations -->
+    <script defer src="scripts/scatter.js"></script>
+    <script defer src="scripts/stacked_bar.js"></script>
+    <script defer src="scripts/butterfly.js"></script>
+</head>
+<body>
+    <div class="parallax-wrapper">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    Global Superstore
+                </div>
+                <div class="nav-links">
+                    <a href="#intro"><i class="fas fa-home"></i> Home</a>
+                    <a href="#geography"><i class="fas fa-globe"></i> Geography</a>
+                    <a href="#performance"><i class="fas fa-chart-line"></i> Performance</a>
+                    <a href="#insights"><i class="fas fa-lightbulb"></i> Insights</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="page1" id="intro">
+            <div class="content-wrapper">
+                <div class="hero-content">
+                    <h1>UNDERSTANDING THE BUSINESS MODEL OF GLOBAL SUPERSTORE</h1>
+                    <p class="hero-subtitle">An interactive analysis of performance, profitability, and operations</p>
+                    <a href="#geography" class="cta-button">Explore Analysis <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scroll-indicator" style="position: absolute; right: 2rem; left: auto; transform: none; text-align: right;">
+                    <p>Scroll to explore</p>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="page2">
+            <div class="content-wrapper">
+                <div class="section-number">01</div>
+                <h2>Introduction</h2>
+                <div class="divider"></div>
+                <p class="lead-text">The Global Superstore is a retail company that sells a variety of products, such as furniture, technology and office supplies to customers around the world.</p>
+                <p>Our story begins with a bold vision: to create a retail enterprise that transcends borders and connects customers worldwide with quality products. From its humble beginnings as a local store, Global Superstore evolved into an international retail powerhouse. This wasn't an easy journey – the company faced numerous challenges including supply chain complexities, diverse market demands, and fierce competition. Yet through strategic planning and customer-centric approaches, the company persevered. In this analysis, we'll explore this remarkable transformation, examine how the company overcame obstacles, and reveal the strategies that turned challenges into opportunities for growth. Join us as we unfold this compelling business narrative through data-driven insights.</p>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <i class="fas fa-globe"></i>
+                        <h3>Global Reach</h3>
+                        <p>Operating in multiple countries across all continents</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-box"></i>
+                        <h3>Product Range</h3>
+                        <p>Diverse catalog spanning multiple categories</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Shipping Options</h3>
+                        <p>Multiple delivery methods to meet customer needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Geography Section with Map -->
+        <div class="page3" id="geography">
+            <div class="content-wrapper">
+                <div class="section-number">02</div>
+                <h2>Geographical Reach</h2>
+                <div class="divider"></div>
+                
+                <!-- Enlarged map container -->
+                <div class="map-container">
+                    <div class="button-container">
+                        <button id="view-global" class="cta-button">
+                            <i class="fas fa-globe"></i> View Global
+                        </button>
+                    </div>
+                    <div id="map1"></div>
+                    <div id="legend" class="legend"></div>
+                </div>
+                
+                <p>Chapter One of our journey takes us across continents and oceans. What started in a single location soon expanded into neighboring countries, then across oceans to new continents. Each shade of blue on this map represents a chapter in our expansion story – from our strongest markets in dark blue where we first established deep roots, to the lighter regions where our presence is newer but growing. This expansion wasn't without challenges – cultural differences, regulatory hurdles, and logistical complexities tested our resolve. Yet with each new territory, we adapted and learned. Click on any country to see how our shipping patterns changed to accommodate local needs. Notice how regions connect through our supply chain network, creating a global tapestry of commerce that continues to evolve. As our story progresses, these geographical connections will become even more significant.</p>
+            </div>
+        </div>
+
+        <!-- Line Chart Section -->
+        <div class="page4">
+            <div class="content-wrapper">
+                <div class="section-number">03</div>
+                <h2>Profit Trends Over Time</h2>
+                <div class="divider"></div>
+                
+                <!-- Enlarged line chart container -->
+                <div id="line-chart" class="visualization"></div>
+                
+                <p>As our geographical footprint expanded, our financial journey took dramatic turns. The plot thickens here as we witness our profit story unfold from 2011 to 2014. The early chapters show modest beginnings – small profits, seasonal fluctuations, and hesitant growth. Then came the turning point: strategic decisions in product selection and market focus began to yield results. Notice how the blue line climbs steadily upward, with each peak higher than the last. The red trend line cuts through the noise, revealing our perseverance through challenges. There were setbacks – dips during off-seasons, unexpected market shifts – but the overall trajectory continued upward. This resilience became our defining characteristic. Use the dropdown menu to explore different countries' stories – some featuring dramatic plot twists with sudden growth, others showing steady, reliable progress. Each contributes a unique chapter to our collective success narrative, building toward our climactic growth in later years.</p>
+            </div>
+        </div>
+
+        <div class="page5">
+            <div class="content-wrapper">
+                <div class="section-number">04</div>
+                <h2>Sales and Profit across various indicators</h2>
+                <div class="divider"></div>
+                <div class="chart-placeholder">
+                    <div class="placeholder-content">
+                        <div id="butterfly"></div>
+                        
+                    </div>
+                </div>
+                <p>With global expansion came increased complexity – which markets and products would become our heroes? This chapter reveals the central conflict in our business narrative: balancing sales volume against profitability. The butterfly chart unfolds this tension beautifully. On the left wing, we see sales champions – products and regions generating impressive revenue but sometimes at the cost of thin margins. On the right wing, the profit stars emerge – sometimes surprising us with which categories truly drive our bottom line. North America and Europe initially formed our primary markets, while technology products emerged as unexpected profit drivers despite furniture's popularity. As the plot develops, we see how our three customer segments – Corporate, Home Office, and Consumer – each play a distinct role in resolving this central tension. Select different views from the dropdown to watch this story's pivotal moments unfold across different dimensions, revealing how we navigated the complex relationship between sales growth and profitability.</p>
+                <b> NOTE: Choose an option from the dropdown menu to initiate the graph.</b>
+            </div>
+        </div>
+
+        <div class="page6" id="performance">
+            <div class="content-wrapper">
+                <div class="section-number">05</div>
+                <h2>Order Priority & Efficiency Metrics</h2>
+                <div class="divider"></div>
+                <p class="insight-text">Order priority significantly impacts both profit margins and shipping efficiency.</p>
+                <div class="charts-container">
+                    <div class="main-chart large-chart">
+                        <div id="bar-chart1" class="visualization"></div>
+                    </div>
+                    <div class="gauge-charts">
+                        <div class="gauge-container-wrapper">
+                            <div class="gauge-card">
+                                <div id="gauge-chart1" class="visualization"></div>
+                            </div>
+                            <div class="gauge-card">
+                                <div id="gauge-chart2" class="visualization"></div>
+                            </div>
+                        </div>
+                        <p>As our business grew, we faced a rising challenge: how to balance customer expectations with operational efficiency. The climax of our operational story revolves around our four-tier priority system. This innovation emerged from necessity – customers demanded faster service, but not all orders could be expedited without compromising our business model. "Critical Priority" orders became our premium service tier, commanding higher profit margins while requiring the most operational resources and attention. The gauges you see reflect this dramatic tension – as priority increases, profit potential rises but puts pressure on our delivery systems. Each priority level represents a different way we resolved this conflict, creating appropriate balance for different customer needs. This breakthrough transformed our business, allowing us to satisfy diverse customer expectations while maintaining profitable operations. Click on any priority level to see how this system dynamically balances our operational capabilities with financial outcomes.</p>
+                    </div>
+                </div>
+                <div class="interaction-hint">
+                    <i class="fas fa-hand-pointer"></i>
+                    <p>Click on any bar to see how order priority affects profit margin and shipping delay</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page7">
+            <div class="content-wrapper">
+                <div class="section-number">06</div>
+                <h2>Product Category Profitability</h2>
+                <div class="divider"></div>
+                <p class="insight-text">Different product categories show varying profit potential and operational characteristics.</p>
+                <div class="large-chart">
+                    <div id="bar-chart2" class="visualization"></div>
+                    <p>The resolution of our profitability challenges came through understanding product category dynamics. After years of data collection and analysis, a clear hierarchy emerged. Technology products became our profit leaders – lighter to ship, higher margins, and strong customer desire for cutting-edge innovations. Furniture followed with steady performance despite higher shipping costs and occasional damage issues. Office supplies, while generating lower individual profits, provided consistent volume and customer loyalty. This discovery revolutionized our inventory management and marketing strategies. Resources were reallocated to emphasize high-profit categories while maintaining breadth of selection. The colorful bars represent not just profit figures but the conclusion of years of strategic refinement – each category now optimized for its unique market position. This knowledge transformed Global Superstore from a general retailer into a strategically balanced enterprise with a deep understanding of category dynamics.</p>
+                </div>
+                <div class="interaction-hint">
+                    <p>Click on any category to explore its relationship with order priorities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page8">
+            <div class="content-wrapper">
+                <div class="section-number">07</div>
+                <h2>Shipping Method Analysis</h2>
+                <div class="divider"></div>
+                <p class="insight-text">The choice of shipping method has a direct impact on customer satisfaction and operational costs.</p>
+                <div class="large-chart">
+                    <div id="donut-chart" class="visualization"></div>
+                    <p>The final chapter in our operational evolution focuses on shipping optimization. Having mastered product and market dynamics, shipping remained our last frontier for improvement. Our four shipping tiers – Standard, Second Class, First Class, and Same Day – each tell part of the concluding story. Standard Class emerged as the most popular option, suggesting customers valued reliability over speed when properly set expectations. Same Day delivery, while generating premium fees, remained a specialty service rather than mainstream offering. This donut chart represents not just shipping distribution but the culmination of our logistics learning journey. After years of trial and error, we discovered the optimal balance of service options that satisfied customer needs while maintaining operational efficiency. This final piece of strategic understanding completed our transformation into a fully optimized global enterprise, setting the stage for sustainable future growth across all dimensions of our business.</p>
+                </div>
+                <div class="interaction-hint">
+                    <i class="fas fa-eye"></i>
+                    <p>This visualization shows shipping delay distribution by shipping method</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page9" id="insights">
+            <div class="content-wrapper">
+                <div class="section-number">08</div>
+                <h2>Profit analysis on Customer and Product type</h2>
+                <div class="divider"></div>
+                <div class="chart-placeholder">
+                    <div id="chart"></div>
+                    <div class="placeholder-content">
+                        
+                    </div>
+                </div>
+                <p>As our story nears its conclusion, we uncover perhaps the most valuable insight of all: the intersection of customer segments and product categories. Looking back across our journey, we discovered that while each segment – Corporate, Home Office, and Consumer – generated profits, their relationships with products varied significantly. Consumers emerged as our most profitable segment across all categories, but especially with technology products where their emotional purchasing decisions often led to higher-margin sales. Corporate clients, while more calculated in their approach, provided volume and predictability. Home Office customers bridged these worlds, combining some corporate buying patterns with consumer preferences. This stacked bar chart represents the culmination of our analytical journey – a comprehensive understanding of who buys what and why. This powerful knowledge continues to shape our marketing, product development, and customer service approaches, ensuring that each customer segment receives tailored experiences that maximize satisfaction and profitability.</p>
+            </div>
+        </div>
+
+        <div class="page10">
+            <div class="content-wrapper">
+                <div class="section-number">09</div>
+                <h2>Discount Strategy Analysis</h2>
+                <div class="divider"></div>
+                <div class="chart-placeholder">
+                    <div id ="scatter-plot"></div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-chart-scatter"></i>
+                        
+                    </div>
+                </div>
+                <p>Our story's epilogue examines one final crucial question: how to use discounting effectively without undermining profitability. After analyzing years of transaction data, a clear pattern emerged in this scatter plot. Discounts below 20% generally stimulated sales while maintaining healthy profit margins – creating win-win scenarios for both customers and our business. However, discounts exceeding this threshold often crossed into dangerous territory, sometimes resulting in actual losses. This discovery transformed our promotional strategy completely. Rather than arbitrary discounting, we implemented data-driven promotion tiers, carefully calibrated to maximize sales lift while preserving margins. The resulting system balanced customer value with business sustainability. This final piece of strategic knowledge completed our transformation from intuition-based retail to a sophisticated, data-driven enterprise. The Global Superstore story continues to evolve, but now with the advantage of deep analytical understanding guiding every decision for sustainable growth and customer satisfaction.</p>
+                </p>
+            </div>
+        </div>
+
+        
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-store"></i> Global Superstore</h3>
+                    <p>Business analysis dashboard showcasing performance metrics and insights.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navigate</h3>
+                    <ul>
+                        <li><a href="#intro"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#geography"><i class="fas fa-globe"></i> Geography</a></li>
+                        <li><a href="#performance"><i class="fas fa-chart-line"></i> Performance</a></li>
+                        <li><a href="#insights"><i class="fas fa-lightbulb"></i> Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> info@globalsuperstore.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Global Superstore. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script imports - note the order matters for dependencies -->
+    <script type="module" src="scripts/main.js"></script>
+    <script type="module" src="scripts/barChart.js"></script>
+    <script type="module" src="scripts/donutChart.js"></script>
+    <script type="module" src="scripts/gaugeChart.js"></script>
+    <script type="module" src="scripts/line_chart.js"></script>
+    <script type="module" src="scripts/mapmain.js"></script>
+ 
+
+</body>
+</html>
